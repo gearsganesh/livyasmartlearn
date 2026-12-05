@@ -156,7 +156,7 @@ export function Button({
 }) {
   const [busy, setBusy] = useState(false);
   const isBusy = loading || busy;
-  const bg = { primary: colors.primary, secondary: colors.primarySoft, ghost: 'transparent', danger: colors.dangerSoft }[variant];
+  const bg = { primary: colors.primary, secondary: colors.primarySoft, ghost: '#fff', danger: '#fff' }[variant];
   const fg = { primary: '#fff', secondary: colors.primaryDark, ghost: colors.primary, danger: colors.danger }[variant];
   return (
     <Pressable
@@ -175,6 +175,7 @@ export function Button({
         small && s.buttonSmall,
         { backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 },
         variant === 'ghost' && { borderWidth: 1, borderColor: colors.border },
+        variant === 'danger' && { borderWidth: 1, borderColor: colors.dangerLine },
         style,
       ]}
     >
@@ -188,7 +189,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
     <View style={{ gap: 4, marginBottom: space(3) }}>
       <Text style={s.label}>{label}</Text>
       <TextInput
-        placeholderTextColor="#9AA8A4"
+        placeholderTextColor={colors.placeholder}
         {...props}
         style={[s.input, props.multiline && { minHeight: 90, textAlignVertical: 'top' }, props.style]}
       />
@@ -207,9 +208,9 @@ export function Chip({ label, active, onPress }: { label: string; active?: boole
 
 export function Badge({ label, tone = 'neutral' }: { label: string; tone?: 'neutral' | 'good' | 'warn' | 'bad' | 'info' }) {
   const map = {
-    neutral: [colors.border, colors.muted],
-    good: [colors.primarySoft, colors.primaryDark],
-    warn: [colors.warnSoft, '#8A6100'],
+    neutral: [colors.neutralSoft, colors.neutralText],
+    good: [colors.okSoft, colors.ok],
+    warn: [colors.warnSoft, colors.warn],
     bad: [colors.dangerSoft, colors.danger],
     info: [colors.infoSoft, colors.info],
   } as const;
@@ -282,7 +283,15 @@ export function Divider() {
 const s = StyleSheet.create({
   screen: { padding: space(4), gap: space(3), paddingBottom: space(16) },
   maxWidth: { width: '100%', maxWidth: 960, alignSelf: 'center', gap: space(3) },
-  card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space(4), borderWidth: 1, borderColor: colors.border, gap: space(2) },
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: radius.lg,
+    padding: space(4),
+    borderWidth: 1,
+    borderColor: colors.border,
+    gap: space(2),
+    boxShadow: '0 1px 2px rgba(31, 26, 26, 0.06), 0 4px 16px rgba(31, 26, 26, 0.05)',
+  },
   h1: { fontSize: 26, fontWeight: '800', color: colors.text },
   h2: { fontSize: 18, fontWeight: '700', color: colors.text },
   p: { fontSize: 15, color: colors.text, lineHeight: 22 },
@@ -298,7 +307,7 @@ const s = StyleSheet.create({
     fontSize: 15,
     color: colors.text,
   },
-  button: { borderRadius: radius.md, paddingVertical: 12, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center', minHeight: 46 },
+  button: { borderRadius: radius.sm, paddingVertical: 12, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center', minHeight: 46 },
   buttonSmall: { paddingVertical: 6, paddingHorizontal: 12, minHeight: 34 },
   buttonText: { fontSize: 15, fontWeight: '700' },
   chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: '#fff' },

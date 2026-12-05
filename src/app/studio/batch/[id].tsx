@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Badge, Button, Card, confirm, ErrorBox, Field, H2, Loading, notify, P, Row, Screen, Small, statusTone, useLoad } from '../../../components/ui';
+import { colors } from '../../../components/theme';
 import { useAuth } from '../../../lib/auth';
 import { parseLocal, statusLabel, toLocalInput } from '../../../lib/format';
 import { fetchNames } from '../../../lib/people';
@@ -109,7 +110,7 @@ export default function BatchEditor() {
               {active.length} / {batch.capacity} seats taken
             </Small>
           </Row>
-          {batch.review_note ? <Small style={{ color: '#C0392B' }}>Reviewer note: {batch.review_note}</Small> : null}
+          {batch.review_note ? <Small style={{ color: colors.danger }}>Reviewer note: {batch.review_note}</Small> : null}
           <Row>
             {(batch.status === 'draft' || batch.status === 'rejected') && (
               <Button title="Submit for review" onPress={() => setStatus('pending_review')} disabled={doctor?.verification_status !== 'approved'} />

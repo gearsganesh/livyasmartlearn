@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Badge, Button, Card, Empty, ErrorBox, Loading, notify, P, Row, Screen, Small, statusTone, useLoad } from '../../components/ui';
 import { VerificationBanner } from '../../components/VerificationBanner';
+import { colors } from '../../components/theme';
 import { useAuth } from '../../lib/auth';
 import { money, statusLabel } from '../../lib/format';
 import { must, supabase } from '../../lib/supabase';
@@ -35,7 +36,7 @@ export default function DoctorCourses() {
             <Badge label={statusLabel[c.status]} tone={statusTone(c.status)} />
           </Row>
           <Small>{money(c.price, c.currency)}</Small>
-          {c.status === 'rejected' && c.review_note ? <Small style={{ color: '#C0392B' }}>Reviewer: {c.review_note}</Small> : null}
+          {c.status === 'rejected' && c.review_note ? <Small style={{ color: colors.danger }}>Reviewer: {c.review_note}</Small> : null}
         </Card>
       ))}
     </Screen>

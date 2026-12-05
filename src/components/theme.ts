@@ -1,19 +1,27 @@
+// Livya brand palette (shared with LivyaAssist: livya-assist/src/styles.css).
 export const colors = {
-  primary: '#0E7C6B',
-  primaryDark: '#095C50',
-  primarySoft: '#E3F4F0',
-  accent: '#F2A900',
-  bg: '#F6F8F7',
-  card: '#FFFFFF',
-  text: '#13201D',
-  muted: '#5E6E6A',
-  border: '#DCE5E2',
-  danger: '#C0392B',
-  dangerSoft: '#FBEAE8',
-  warnSoft: '#FFF5DB',
-  info: '#2563EB',
-  infoSoft: '#E6EEFD',
+  primary: '#931A1D', // --brand
+  primaryDark: '#6F1315', // --brand-dark
+  primarySoft: '#FBEAEA', // --brand-soft
+  accent: '#1F1A1A', // second word of the wordmark
+  bg: '#F6F4F2', // --bg
+  card: '#FFFFFF', // --surface
+  text: '#1F1A1A', // --text
+  muted: '#736B68', // --muted
+  border: '#E6E1DC', // --line
+  placeholder: '#A8A09C',
+  neutralSoft: '#EEE9E5',
+  neutralText: '#4A4340',
+  ok: '#1F7A4D',
+  okSoft: '#E3F3EA',
+  warn: '#B26A00',
+  warnSoft: '#FDF0DA',
+  info: '#1F5FA8',
+  infoSoft: '#E4EEFA',
+  danger: '#B3261E',
+  dangerSoft: '#FBE4E2',
+  dangerLine: '#F0C9C6',
 };
 
-export const radius = { sm: 8, md: 12, lg: 16 };
+export const radius = { sm: 8, md: 10, lg: 10 };
 export const space = (n: number) => n * 4;
