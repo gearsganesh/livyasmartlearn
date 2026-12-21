@@ -27,7 +27,7 @@ export default function Approvals() {
   return (
     <Screen onRefresh={reload} refreshing={loading && !!data}>
       <Row>
-        <Chip label={`Doctors (${data?.doctors.length ?? 0})`} active={tab === 'doctors'} onPress={() => setTab('doctors')} />
+        <Chip label={`Providers (${data?.doctors.length ?? 0})`} active={tab === 'doctors'} onPress={() => setTab('doctors')} />
         <Chip label={`Courses (${data?.courses.length ?? 0})`} active={tab === 'courses'} onPress={() => setTab('courses')} />
         <Chip label={`Offline classes (${data?.batches.length ?? 0})`} active={tab === 'batches'} onPress={() => setTab('batches')} />
       </Row>

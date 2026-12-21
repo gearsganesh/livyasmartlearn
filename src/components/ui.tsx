@@ -282,7 +282,7 @@ export function Divider() {
 
 const s = StyleSheet.create({
   screen: { padding: space(4), gap: space(3), paddingBottom: space(16) },
-  maxWidth: { width: '100%', maxWidth: 960, alignSelf: 'center', gap: space(3) },
+  maxWidth: { width: '100%', maxWidth: 1180, alignSelf: 'center', gap: space(3) },
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,

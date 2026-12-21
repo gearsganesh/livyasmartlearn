@@ -69,7 +69,7 @@ export default function Settings() {
           <H2>Default doctor revenue share</H2>
           <Card>
             <Small>Applied to new doctors. Change one doctor's share from their review page.</Small>
-            <Field label="Doctor share (%)" value={share} onChangeText={setShare} keyboardType="decimal-pad" editable={isAdmin} />
+            <Field label="Provider share (%)" value={share} onChangeText={setShare} keyboardType="decimal-pad" editable={isAdmin} />
             {isAdmin ? <Button title="Save" small onPress={() => setSetting('default_revenue_share_pct', share)} style={{ alignSelf: 'flex-start' }} /> : null}
           </Card>
 

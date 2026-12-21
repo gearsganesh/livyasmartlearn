@@ -6,7 +6,7 @@ import { colors } from '../components/theme';
 import { Loading } from '../components/ui';
 import { AuthProvider, homeFor, useAuth } from '../lib/auth';
 
-const ROLE_GROUPS = { '(client)': ['client', 'staff', 'admin'], '(doctor)': ['doctor'], '(admin)': ['staff', 'admin'] } as const;
+const ROLE_GROUPS = { '(client)': ['client', 'doctor', 'staff', 'admin'], '(doctor)': ['doctor'], '(admin)': ['staff', 'admin'] } as const;
 
 function Gate() {
   const { loading, session, profile } = useAuth();
@@ -50,13 +50,13 @@ function Gate() {
       <Stack.Screen name="course/[id]" options={{ title: 'Course' }} />
       <Stack.Screen name="learn/[id]" options={{ title: 'Learn' }} />
       <Stack.Screen name="batch/[id]" options={{ title: 'Offline class' }} />
-      <Stack.Screen name="doctor/[id]" options={{ title: 'Doctor' }} />
+      <Stack.Screen name="doctor/[id]" options={{ title: 'Provider' }} />
       <Stack.Screen name="consultation/[id]" options={{ title: '1:1 assessment' }} />
       <Stack.Screen name="orders" options={{ title: 'My orders' }} />
-      <Stack.Screen name="studio/profile" options={{ title: 'Doctor profile' }} />
+      <Stack.Screen name="studio/profile" options={{ title: 'Provider profile' }} />
       <Stack.Screen name="studio/course/[id]" options={{ title: 'Course builder' }} />
       <Stack.Screen name="studio/batch/[id]" options={{ title: 'Offline class' }} />
-      <Stack.Screen name="admin/doctor/[id]" options={{ title: 'Review doctor' }} />
+      <Stack.Screen name="admin/doctor/[id]" options={{ title: 'Review provider' }} />
     </Stack>
   );
 }

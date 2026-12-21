@@ -50,3 +50,14 @@ export function toLocalInput(iso: string) {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+
+/** "4h 20m" / "35m" total length, for course cards. */
+export function hours(totalSec: number | null | undefined) {
+  const m = Math.round(Number(totalSec ?? 0) / 60);
+  if (!m) return '';
+  return m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ''}` : `${m}m`;
+}
+
+export function compact(n: number | null | undefined) {
+  return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n ?? 0));
+}

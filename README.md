@@ -16,15 +16,19 @@ npm install
 cp .env.example .env      # set the Supabase URL and publishable key
 npx expo start            # press w for web, a for Android
 ```
-First run `supabase/migrations/0001_init.sql` in the Supabase SQL Editor (see `supabase/README.md`).
+First run `supabase/migrations/0001_init.sql`, then `0002_roles.sql`, in the Supabase SQL Editor (see `supabase/README.md`).
+
+## Roles
+One sign-in for everyone; the app opens the portal for the account's role. New sign-ups are **clients**.
+`ganesh@curesectors.in` is the default **admin**. Admins upgrade users to **provider** (role `doctor` in the database) or **admin** in Admin → Users.
 
 ## App structure (`src/app`)
 | Path | Who | What |
 |---|---|---|
-| `(auth)/` | everyone | sign in, sign up (as client or doctor) |
+| `(auth)/` | everyone | sign in, sign up (every new account is a client) |
 | `(client)/` | clients | Explore, My Learning, Sessions, Account |
-| `(doctor)/` | doctors | Dashboard & earnings, Courses, Schedule (slots and offline classes), Account |
-| `(admin)/` | staff, admin | Overview, Approvals, Users, Finance (orders, refunds, payouts), Settings |
+| `(doctor)/` | providers | Dashboard & earnings, Courses, Schedule (slots and offline classes), Account |
+| `(admin)/` | staff, admin | Overview, Approvals, Users (change client / provider / admin access), Finance (orders, refunds, payouts), Settings |
 | `course/[id]`, `learn/[id]` | all | course page, purchase, player |
 | `batch/[id]`, `doctor/[id]`, `consultation/[id]` | all | offline class, doctor profile and 1:1 booking, video call |
 | `studio/…` | doctors | course builder (sections, lessons, video/PDF upload), offline class editor, doctor profile |

@@ -1,4 +1,18 @@
 export type Role = 'client' | 'doctor' | 'staff' | 'admin';
+
+/** In the database a provider is stored as role 'doctor'. */
+export const ROLE_LABEL: Record<Role, string> = { client: 'Client', doctor: 'Provider', staff: 'Staff', admin: 'Admin' };
+
+export interface AdminUser {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  role: Role;
+  created_at: string;
+  last_sign_in_at: string | null;
+  is_owner: boolean;
+}
 export type VerifyStatus = 'pending' | 'approved' | 'rejected';
 export type ContentStatus = 'draft' | 'pending_review' | 'published' | 'rejected' | 'archived';
 export type LessonType = 'video' | 'article' | 'pdf';
@@ -61,6 +75,9 @@ export interface CourseCard {
   lesson_count: number;
   rating: number | null;
   rating_count: number;
+  learner_count?: number;
+  published_at?: string | null;
+  duration_sec?: number;
 }
 
 export interface Section { id: string; course_id: string; title: string; position: number }

@@ -44,7 +44,7 @@ export default function Finance() {
     <Screen onRefresh={reload} refreshing={loading && !!data}>
       <Row>
         <Chip label="Orders" active={view === 'orders'} onPress={() => setView('orders')} />
-        <Chip label="Doctor payouts" active={view === 'payouts'} onPress={() => setView('payouts')} />
+        <Chip label="Provider payouts" active={view === 'payouts'} onPress={() => setView('payouts')} />
       </Row>
       {error ? <ErrorBox message={error} onRetry={reload} /> : null}
       {!data && loading ? <Loading /> : null}

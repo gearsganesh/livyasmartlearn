@@ -1,9 +1,9 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
-import { Brand } from '../../components/Brand';
+import { Text } from 'react-native';
+import { AuthShell } from '../../components/AuthShell';
 import { colors } from '../../components/theme';
-import { Button, Card, Field, notify, P, Screen } from '../../components/ui';
+import { Button, Field, notify, P } from '../../components/ui';
 import { supabase } from '../../lib/supabase';
 
 export default function SignIn() {
@@ -13,6 +13,7 @@ export default function SignIn() {
   async function signIn() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (error) notify('Could not sign in', error.message);
+    // On success the root gate opens the client, provider or admin portal for this account's role.
   }
 
   async function reset() {
@@ -22,22 +23,24 @@ export default function SignIn() {
   }
 
   return (
-    <Screen edges={['top']}>
-      <View style={{ maxWidth: 440, width: '100%', alignSelf: 'center', gap: 12 }}>
-        <Brand />
-        <Card>
-          <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-          <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" onSubmitEditing={signIn} />
-          <Button title="Sign in" onPress={signIn} disabled={!email || !password} />
-          <Button title="Forgot password?" variant="ghost" small onPress={reset} style={{ borderWidth: 0 }} />
-        </Card>
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in to continue. Clients, providers and admins all sign in here; you land in your own portal."
+      footer={
         <P muted style={{ textAlign: 'center' }}>
           New to LivyaSmart?{' '}
           <Link href="/(auth)/sign-up" style={{ color: colors.primary, fontWeight: '700' }}>
             Create an account
           </Link>
         </P>
-      </View>
-    </Screen>
+      }
+    >
+      <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
+      <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" onSubmitEditing={signIn} />
+      <Button title="Sign in" onPress={signIn} disabled={!email || !password} />
+      <Text onPress={reset} style={{ color: colors.primary, fontWeight: '700', textAlign: 'center' }}>
+        Forgot password?
+      </Text>
+    </AuthShell>
   );
 }

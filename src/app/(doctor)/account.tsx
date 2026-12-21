@@ -14,8 +14,9 @@ export default function DoctorAccount() {
           {doctor ? <Badge label={doctor.verification_status} tone={statusTone(doctor.verification_status)} /> : null}
         </Row>
       </Card>
-      <Button title="Edit doctor profile" onPress={() => router.push('/studio/profile')} />
+      <Button title="Edit provider profile" onPress={() => router.push('/studio/profile')} />
       <Button title="View my public page" variant="secondary" onPress={() => router.push(`/doctor/${session?.user.id}`)} />
+      <Button title="Browse courses as a learner" variant="secondary" onPress={() => router.navigate('/(client)')} />
       <AccountForm />
       <Button title="Sign out" variant="ghost" onPress={signOut} />
     </Screen>

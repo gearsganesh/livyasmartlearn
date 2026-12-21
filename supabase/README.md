@@ -15,17 +15,14 @@ Dashboard → Authentication → Sign In / Providers → Email:
   Leave it on for production.
 - Authentication → URL Configuration: add your app's web URL (e.g. `http://localhost:8081`) to the redirect URLs.
 
-## 3. Make yourself admin
-Sign up in the app first, then run in SQL Editor:
+## 3. Roles (run `migrations/0002_roles.sql`)
+SQL Editor → paste all of [`migrations/0002_roles.sql`](migrations/0002_roles.sql) → **Run**.
 
-```sql
-update public.profiles set role = 'admin'
-where id = (select id from auth.users where email = 'you@example.com');
-```
-
-(The role guard lets this through because the SQL Editor runs as the database owner, without an app user.)
-
-After that, admins promote staff from the app (Admin → Users).
+- Everyone who signs up becomes a **client**. The sign-up form has no role choice.
+- `ganesh@curesectors.in` is **admin** automatically (on sign-up, or at once if the account already exists).
+  To use another owner address: `update public.app_settings set value = 'you@example.com' where key = 'owner_admin_email';`
+- Admins change people to **Provider** (stored as role `doctor`) or **Admin** in Admin → Users. Promotion to provider
+  also marks the provider profile as verified. The owner admin cannot be demoted, and admins cannot demote themselves.
 
 ## 4. Payments
 `app_settings.payments_mode` is `test`: every purchase is marked paid at once. Switch to `live` only after the

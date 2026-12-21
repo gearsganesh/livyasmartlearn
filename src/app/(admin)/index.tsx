@@ -43,12 +43,12 @@ export default function AdminOverview() {
           <H2>Community</H2>
           <Row gap={10} style={{ alignItems: 'stretch' }}>
             <Stat label="Clients" value={data.clients} />
-            <Stat label="Verified doctors" value={data.doctors} />
+            <Stat label="Providers" value={data.doctors} />
             <Stat label="Published courses" value={data.courses} />
           </Row>
           <H2>Waiting for review</H2>
           <Row gap={10} style={{ alignItems: 'stretch' }}>
-            <Stat label="Doctors" value={data.pending_doctors} />
+            <Stat label="Providers" value={data.pending_doctors} />
             <Stat label="Courses" value={data.pending_courses} />
             <Stat label="Offline classes" value={data.pending_batches} />
           </Row>
